@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Module 1 Coding Activity - Inner Functions, Outer Functions, Scope, &amp; Closures - STARTER - PLEASE FORK</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway:400,400i,700">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/styles/default.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/highlight.min.js"></script>
+<script>hljs.highlightAll();</script><link rel="stylesheet" href="https://public.codepenassets.com/css/reset-2.0.min.css">
+<link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <header>
+	<h1>Module 1 JavaScript Practice - Inner Functions, Outer Functions, Scope, &amp; Closures</h1>
+	<p>Most of the output for this activity will be visible on the page, but some parts will be visible in the console.</p>
+	<nav>
+		<h2 class="sr-only">Main Navigation</h2>
+		<ul>
+			<li><a href="#innerOuter">Inner &amp; Outer Functions</a></li>
+			<li><a href="#scope">Scope</a></li>
+			<li><a href="#closures">Execution Context &amp; Closures</a></li>
+		</ul>
+	</nav>
+</header>
+<main>
+	<h2 class="sr-only">Inner Functions, Outer Functions, Scope, &amp; Closures</h2>
+	<section id="innerOuter">
+		<h3>Inner &amp; Outer Functions</h3>
+		<p>An <strong>inner function (nested function)</strong> is a function declared inside another function. An <strong>outer function</strong> is a function containing an inner function. An inner function can access variables declared in the outer function.</p>
+		<pre>
+			<code>
+<!-- 				 -->function demoFunc() {
+<!-- 				 -->   let value = "Value from outer function";
+<!-- 				 -->   let showValue = function() {
+<!-- 				 -->      console.log(value);
+<!-- 				 -->   };
+<!-- 				 -->   showValue();
+<!-- 				 -->}
+<!-- 				 -->demoFunc();
+			</code>
+		</pre>
+		<form>
+			<label for="inOutNum">Enter a Number to Add to the Array (or click done when finished):</label>
+			<span class="message">Please enter a number or click done if finished</span>
+			<input type="text" name="inOutNum" id="inOutNum">
+			<input type="submit" name="inOutSubmit" id="inOutSubmit">
+			<button id="done">Done</button>
+		</form>
+		<p id="inOutOutput"></p>
+	</section>
+	<section id="scope">
+		<h3 class="sr-only">Scope</h3>
+		<section class="subsec">
+			<h4>Scope Object</h4>
+			<p>To store a collection of variables for a particular scope, JavaScript implementations commonly use a <strong>scope object</strong>: An object that stores a collection of variable names and corresponding values.</p>
+			<p>Scope objects are behind-the-scenes objects used to implement the JavaScript runtime and are not accessible in JavaScript code.</p>
+		</section>
+		<section class="subsec">
+			<h4>Scope Chain</h4>
+			<p>A <strong>scope chain</strong> is a linked list of scope objects used by the JavaScript runtime to store and lookup variable values when executing code. When a variable is needed, a search begins at the scope object at the beginning of the scope chain. If the variable is found, the corresponding value is used. Otherwise, the next object in the scope chain is searched. If the search reaches a null object at the end of the scope chain, the variable is not found and a ReferenceError is thrown.</p>
+		<p>The scope chain always contains the global scope object. Additional scope objects are prepended to the list as code executes.</p>
+		</section>
+	</section>
+	<section id="closures">
+		<h3>Execution Context &amp; Closures</h3>
+		<p>An <strong>execution context</strong> is an object that stores information needed to execute JavaScript code, and includes, but is not limited to:</p>
+		<ul>
+			<li>information about code execution state, such as the line of code being executed and the line to return to when a function completes, and</li>
+			<li>a reference to a scope chain</li>
+		</ul>
+		<p>Execution contexts are stored on an execution stack. The <strong>current execution context (running execution context)</strong> is the execution context at the top of the execution stack. The <strong>current scope chain</strong> is the scope chain of the current execution context.</p>
+		<p>A <strong>closure</strong> is a combination of a function's code and a reference to a scope chain. When a JavaScript function is declared, a closure is created that includes the function's code and a reference to the current scope chain. Closures are what allow an inner function to access the outer function's variables.</p>
+		<pre>
+			<code>
+<!-- 				 -->function makeAdder(x) {
+<!-- 				 -->  return function(y) {
+<!-- 				 -->    return x + y;
+<!-- 				 -->  };
+<!-- 				 -->}
+
+<!-- 				 -->let add5 = makeAdder(5);
+<!-- 				 -->let add10 = makeAdder(10);
+
+<!-- 				 -->console.log(add5(2));  // 7
+<!-- 				 -->console.log(add10(2)); // 12
+			</code>
+		</pre>
+		<section id="snakeEyes">
+			<h2>Snake Eyes Game</h2>
+			<p>Click the button to generate two random numbers. If both numbers are ones, you win! You can play this game up to ten times every day.</p>
+			<span id="random1"></span>
+			<span id="random2"></span>
+			<p id="snakeEyesMsg"></p>
+			<button id="gamePlay">Play!</button>
+		</section>
+	</section>
+</main>
+<footer>
+	<p>Copyright &copy; 2022 Prof. Barnett GIT418</p>
+</footer>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.1/highlight.min.js'></script><script  src="./script.js"></script>
+
+  </body>
+  
+</html>
